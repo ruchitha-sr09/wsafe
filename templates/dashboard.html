@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-grid">
+  <section class="panel hero-panel">
+    <h1>Safety dashboard</h1>
+    <p>Hello {{ user.full_name }}, your emergency tools are ready.</p>
+    <div class="hero-actions">
+      <button id="sosButton" class="sos-button">Trigger SOS</button>
+      <div id="sosStatus" class="status-pill">Stand by</div>
+    </div>
+    <form id="sosForm" class="hidden-form">
+      <input type="hidden" name="lat" id="latInput" />
+      <input type="hidden" name="lng" id="lngInput" />
+      <textarea name="message" placeholder="Share a short note with responders"></textarea>
+      <button type="submit">Send emergency alert</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Emergency contacts</h2>
+    <ul class="list-card">
+      {% for contact in contacts %}
+        <li>
+          <strong>{{ contact.name }}</strong>
+          <span>{{ contact.phone }}</span>
+          <small>{{ contact.relationship or 'Contact' }}</small>
+        </li>
+      {% else %}
+        <li>No contacts yet. Add one from the contacts page.</li>
+      {% endfor %}
+    </ul>
+    <a class="link-button" href="{{ url_for('contacts') }}">Manage contacts</a>
+  </section>
+
+  <section class="panel">
+    <h2>Recent alerts</h2>
+    <ul class="list-card">
+      {% for alert in alerts %}
+        <li>
+          <strong>{{ alert.message }}</strong>
+          <span>{{ alert.created_at }}</span>
+        </li>
+      {% else %}
+        <li>No alerts recorded yet.</li>
+      {% endfor %}
+    </ul>
+    <a class="link-button" href="{{ url_for('alerts') }}">View history</a>
+  </section>
+
+  <section class="panel">
+    <h2>Nearby support services</h2>
+    <div id="serviceList" class="service-list">Loading nearby services...</div>
+  </section>
+</div>
+{% endblock %}

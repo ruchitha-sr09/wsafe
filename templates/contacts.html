@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-grid">
+  <section class="panel">
+    <h1>Emergency contacts</h1>
+    {% if message %}
+      <div class="message-box">{{ message }}</div>
+    {% endif %}
+    <form method="post" class="auth-form">
+      <input type="hidden" name="action" value="add" />
+      <label>Name</label>
+      <input type="text" name="name" required />
+      <label>Phone</label>
+      <input type="text" name="phone" required />
+      <label>Relationship</label>
+      <input type="text" name="relationship" />
+      <button type="submit">Add contact</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Saved contacts</h2>
+    <ul class="list-card">
+      {% for contact in contacts %}
+        <li class="contact-item">
+          <div>
+            <strong>{{ contact.name }}</strong>
+            <div>{{ contact.phone }}</div>
+            <small>{{ contact.relationship or 'Contact' }}</small>
+          </div>
+          <div class="contact-actions">
+            <form method="post" class="inline-form">
+              <input type="hidden" name="action" value="edit" />
+              <input type="hidden" name="contact_id" value="{{ contact.id }}" />
+              <input type="text" name="name" value="{{ contact.name }}" />
+              <input type="text" name="phone" value="{{ contact.phone }}" />
+              <input type="text" name="relationship" value="{{ contact.relationship or '' }}" />
+              <button type="submit">Save</button>
+            </form>
+            <form method="post" class="inline-form">
+              <input type="hidden" name="action" value="delete" />
+              <input type="hidden" name="contact_id" value="{{ contact.id }}" />
+              <button type="submit" class="danger-button">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% else %}
+        <li>No contacts saved yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

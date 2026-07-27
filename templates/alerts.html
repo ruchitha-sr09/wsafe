@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel">
+  <h1>Emergency alert history</h1>
+  <p>Review the timeline of your recent help requests.</p>
+  <ul class="list-card">
+    {% for alert in alerts %}
+      <li>
+        <strong>{{ alert.message }}</strong>
+        <span>{{ alert.created_at }}</span>
+        {% if alert.latitude and alert.longitude %}
+          <small>Location: {{ alert.latitude }}, {{ alert.longitude }}</small>
+        {% endif %}
+      </li>
+    {% else %}
+      <li>No emergency alerts registered yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
